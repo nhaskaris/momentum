@@ -406,21 +406,21 @@ fun ActiveSessionScreen(
         AlertDialog(
             onDismissRequest = { showRoutineUpdateConfirm = false },
             title = { Text("Update Routine?", fontWeight = FontWeight.Bold) },
-            text = { Text("You changed the exercises or sets in this session. Would you like to update your saved routine with these changes (additions/removals/reordering) for next time?") },
+            text = { Text("Your weights and reps are saved to the routine either way. Do you also want to update its exercises, order and set counts to match this workout?") },
             confirmButton = {
-                Button(onClick = { 
+                Button(onClick = {
                     showRoutineUpdateConfirm = false
                     onFinish(finalizedSets, true)
                 }) {
-                    Text("Update Routine")
+                    Text("Update exercises & sets")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { 
+                TextButton(onClick = {
                     showRoutineUpdateConfirm = false
                     onFinish(finalizedSets, false)
                 }) {
-                    Text("Just Save Workout")
+                    Text("Keep routine's exercises")
                 }
             }
         )

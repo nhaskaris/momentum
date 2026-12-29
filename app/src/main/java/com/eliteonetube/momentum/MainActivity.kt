@@ -497,6 +497,14 @@ fun MomentumAppContent(
                             }
                             workoutDao.replaceTemplateContents(tid, routine)
                         }
+
+                        // 4. Kept as is: the routine's exercises, order and set counts stay, but the weights and reps
+                        // done today still become next time's targets. Editing a past session never touches the routine.
+                        if (!updateRoutine && tid != null && exSid == null && historySets.isNotEmpty()) {
+                            val exercises = workoutDao.getExercisesForTemplateOnce(tid)
+                            val sets = workoutDao.getSetsForTemplate(tid).groupBy { it.templateExerciseId }
+                            workoutDao.replaceTemplateContents(tid, RoutineMerge.carryNumbers(exercises, sets, historySets))
+                        }
                     }
                 },
                 onSessionDeleted = { sid -> coroutineScope.launch { workoutDao.deleteSession(sid) } },
